@@ -1,0 +1,33 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+data = pd.read_csv('iris.csv')
+
+# Calculate the average sepal length and petal length by variety
+average_data = data.groupby('variety')[['sepal.length', 'petal.length']].mean().reset_index()
+
+# Plotting the data
+plt.figure(figsize=(10, 6))
+width = 0.35  # the width of the bars
+
+# Positions of the bars on the x-axis
+r1 = range(len(average_data))
+r2 = [x + width for x in r1]
+
+# Create bar plots
+plt.bar(r1, average_data['sepal.length'], color='b', width=width, edgecolor='grey', label='Sepal Length')
+plt.bar(r2, average_data['petal.length'], color='r', width=width, edgecolor='grey', label='Petal Length')
+
+# Add x-ticks and labels
+plt.xlabel('Variety', fontweight='bold')
+plt.xticks([r + width/2 for r in range(len(average_data))], average_data['variety'])
+
+# Add title and legend
+plt.title('Average Sepal Length and Petal Length by Variety')
+plt.legend()
+
+# Save the figure
+plt.savefig('output.png')
+
+print("Bar graph saved as output.png")

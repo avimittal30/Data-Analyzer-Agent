@@ -1,0 +1,9 @@
+import pandas as pd
+
+# Load the data
+df = pd.read_csv('iris.csv')
+
+# Group by 'variety' and calculate the average of 'sepal.length' and 'petal.length'
+average_lengths = df.groupby('variety')[['sepal.length', 'petal.length']].mean()
+
+print(average_lengths)

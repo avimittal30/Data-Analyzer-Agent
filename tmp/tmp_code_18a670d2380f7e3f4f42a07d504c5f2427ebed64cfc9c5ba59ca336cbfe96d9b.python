@@ -1,0 +1,23 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the CSV file
+data = pd.read_csv('iris.csv')
+
+# Count the occurrences of each type of flower
+flower_counts = data['species'].value_counts()
+
+# Plotting the data
+plt.figure(figsize=(8, 6))
+flower_counts.plot(kind='bar', color=['skyblue', 'lightgreen', 'lightcoral'])
+plt.title('Distribution of Flower Types in Iris Dataset')
+plt.xlabel('Flower Type')
+plt.ylabel('Count')
+plt.xticks(rotation=0)
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+
+# Save the plot
+plt.savefig('output.png')
+plt.close()
+
+print("Graph has been saved as output.png.")
